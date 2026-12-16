@@ -1,0 +1,144 @@
+{
+    "pages": [
+        {
+            "score": 60,
+            "issues": [
+                {
+                    "element": "link",
+                    "severity": "Medium",
+                    "issue": "Link target size below WCAG minimum",
+                    "current_size": "149 x 18",
+                    "recommended_size": "24 x 24 px minimum",
+                    "suggestion": "Increase clickable padding.",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "link",
+                    "severity": "Medium",
+                    "issue": "Link target size below WCAG minimum",
+                    "current_size": "27 x 14",
+                    "recommended_size": "24 x 24 px minimum",
+                    "suggestion": "Increase clickable padding.",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "link",
+                    "severity": "Medium",
+                    "issue": "Link target size below WCAG minimum",
+                    "current_size": "89 x 15",
+                    "recommended_size": "24 x 24 px minimum",
+                    "suggestion": "Increase clickable padding.",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "link",
+                    "severity": "Medium",
+                    "issue": "Link target size below WCAG minimum",
+                    "current_size": "34 x 15",
+                    "recommended_size": "24 x 24 px minimum",
+                    "suggestion": "Increase clickable padding.",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "link",
+                    "severity": "Medium",
+                    "issue": "Link target size below WCAG minimum",
+                    "current_size": "43 x 12",
+                    "recommended_size": "24 x 24 px minimum",
+                    "suggestion": "Increase clickable padding.",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "link",
+                    "severity": "Medium",
+                    "issue": "Link target size below WCAG minimum",
+                    "current_size": "32 x 14",
+                    "recommended_size": "24 x 24 px minimum",
+                    "suggestion": "Increase clickable padding.",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "link",
+                    "severity": "Medium",
+                    "issue": "Link target size below WCAG minimum",
+                    "current_size": "86 x 14",
+                    "recommended_size": "24 x 24 px minimum",
+                    "suggestion": "Increase clickable padding.",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "link",
+                    "severity": "Medium",
+                    "issue": "Link target size below WCAG minimum",
+                    "current_size": "26 x 15",
+                    "recommended_size": "24 x 24 px minimum",
+                    "suggestion": "Increase clickable padding.",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "page",
+                    "severity": "Info",
+                    "issue": "No input fields detected",
+                    "current_size": "-",
+                    "recommended_size": "-",
+                    "suggestion": "Expected for static pages.",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "image",
+                    "severity": "High",
+                    "issue": "Missing alt attribute",
+                    "suggestion": "Add descriptive alt text.",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "image",
+                    "severity": "High",
+                    "issue": "Missing alt attribute",
+                    "suggestion": "Add descriptive alt text.",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "landmark-one-main",
+                    "severity": "moderate",
+                    "issue": "Ensure the document has a main landmark",
+                    "suggestion": "Document should have one main landmark",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "meta-viewport",
+                    "severity": "critical",
+                    "issue": "Ensure <meta name=\"viewport\"> does not disable text scaling and zooming",
+                    "suggestion": "Zooming and scaling must not be disabled",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "region",
+                    "severity": "moderate",
+                    "issue": "Ensure all page content is contained by landmarks",
+                    "suggestion": "All page content should be contained by landmarks",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "page",
+                    "severity": "Info",
+                    "issue": "Screenshot pixel analysis cannot determine text contrast.",
+                    "suggestion": "Use the browser-based axe-core results to assess contrast.",
+                    "url": "https://www.redbus.in"
+                },
+                {
+                    "element": "page",
+                    "severity": "Info",
+                    "issue": "OCR was not run: Install the Tesseract OCR executable to enable OCR.",
+                    "suggestion": "Install and configure Tesseract to enable OCR.",
+                    "url": "https://www.redbus.in"
+                }
+            ],
+            "page": "https://www.redbus.in",
+            "annotated_images": [
+                "C:\\Users\\Diwali 6\\Downloads\\my_flask_project\\instance\\accessibility_reports\\8f1c871b704e434da33951355adf6b6e\\annotated\\annotated_www.redbus.in_166c58e79d_1.png"
+            ],
+            "ocr_text": ""
+        }
+    ]
+}

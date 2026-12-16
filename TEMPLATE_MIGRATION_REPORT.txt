@@ -1,0 +1,12 @@
+DJANGO TO FLASK TEMPLATE MIGRATION
+=============================================
+
+Total templates: 18
+Converted: 18
+
+WARNINGS AND MANUAL REVIEW
+---------------------------------------------
+accessibility_create.html: CSRF token removed; configure Flask-WTF CSRF.
+create.html: CSRF token removed; configure Flask-WTF CSRF.
+fail.html: URL mapping not configured: app_uplaod:image_upload
+ref.html: URL mapping not configured: app_uplaod:image_upload

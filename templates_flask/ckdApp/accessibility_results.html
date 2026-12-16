@@ -1,0 +1,20 @@
+{% extends 'ckdApp/base.html' %}
+
+{% block body_block %}
+<h1>Accessibility Scan Results</h1>
+<p>Scanned page: <a href="{{ scanned_url }}">{{ scanned_url }}</a></p>
+<p>This is a single-page HTML check. It does not evaluate JavaScript-rendered content or certify WCAG conformance.</p>
+
+{% if findings %}
+  <h2>Findings</h2>
+  <ul>
+    {% for finding in findings %}
+      <li>{{ finding }}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No issues were found by these checks.</p>
+{% endif %}
+
+<a class="btn btn-primary" href="{{ url_for('accessibility') }}">Scan another page</a>
+{% endblock %}

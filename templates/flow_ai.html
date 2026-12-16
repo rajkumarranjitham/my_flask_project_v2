@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDP AI - System Design & Workflow</title>
+    <style>
+        :root {
+            --primary-color: #0d47a1;
+            --bg-color: #f4f6f9;
+            --text-color: #333333;
+            --border-color: #cfd8dc;
+            
+            /* Flow Diagram Colors matched exactly to flow.png */
+            --step1-blue: #0b5c9e;
+            --step2-green: #2e7d32;
+            --step3-orange: #ef6c00;
+            --step4-purple: #6a1b9a;
+            --step5-teal: #00695c;
+            --step6-red: #c62828;
+            --step7-lightblue: #0288d1;
+            --step8-yellow: #f57c00;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        h2 {
+            color: #222;
+            font-size: 1.5rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        hr {
+            margin: 40px 0;
+            border: 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* System Architecture & HLD/LLD Block styling */
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+            border: 1px solid #333;
+        }
+
+        /* ========================================================
+           NATIVE CSS FLOW DIAGRAM (REPRODUCING flow.png LAYOUT)
+           ======================================================== */
+        
+        .flow-diagram-container {
+            background: #ffffff;
+            border: 2px solid #0d47a1;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .flow-title {
+            text-align: center;
+            color: #0b5c9e;
+            margin-bottom: 25px;
+        }
+
+        .flow-title h3 {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .flow-title p {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        /* Grid for upper blocks 1 to 5 */
+        .upper-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .flow-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header {
+            color: #ffffff;
+            padding: 10px 12px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .card-body {
+            padding: 15px;
+            font-size: 0.85rem;
+            flex-grow: 1;
+        }
+
+        .card-body p {
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        .flow-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .flow-list li {
+            position: relative;
+            padding-left: 15px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .flow-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Header Dynamic Colors matching flow.png */
+        .c1 { border-top: 4px solid var(--step1-blue); } .c1 .card-header { background: var(--step1-blue); } .c1 .flow-list li::before { color: var(--step1-blue); }
+        .c2 { border-top: 4px solid var(--step2-green); } .c2 .card-header { background: var(--step2-green); } .c2 .flow-list li::before { color: var(--step2-green); }
+        .c3 { border-top: 4px solid var(--step3-orange); } .c3 .card-header { background: var(--step3-orange); } .c3 .flow-list li::before { color: var(--step3-orange); }
+        .c4 { border-top: 4px solid var(--step4-purple); } .c4 .card-header { background: var(--step4-purple); } .c4 .flow-list li::before { color: var(--step4-purple); }
+        .c5 { border-top: 4px solid var(--step5-teal); } .c5 .card-header { background: var(--step5-teal); } .c5 .flow-list li::before { color: var(--step5-teal); }
+
+        /* Lower components container */
+        .lower-flex {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        /* Step 8 Feedback Loop */
+        .feedback-box {
+            flex: 1.2;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--step8-yellow);
+            border-radius: 8px;
+            padding: 15px;
+            background: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .feedback-box h4 {
+            color: var(--step8-yellow);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Step 7 Prediction Output Window */
+        .prediction-box {
+            flex: 3;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--step7-lightblue);
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 15px;
+        }
+
+        .prediction-box h4 {
+            color: var(--step7-lightblue);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .pred-split {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .pred-side {
+            width: 40%;
+        }
+
+        .pred-side h5 {
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .input-side h5 { color: #0b5c9e; }
+        .output-side h5 { color: #2e7d32; }
+
+        .ai-core-hub {
+            width: 15%;
+            text-align: center;
+            align-self: center;
+            background: #0b5c9e;
+            color: #fff;
+            padding: 15px 5px;
+            font-weight: bold;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 8px rgba(11, 92, 158, 0.3);
+        }
+
+        /* Step 6 Deployment block */
+        .deploy-box {
+            flex: 1.5;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--step6-red);
+            border-radius: 8px;
+            padding: 15px;
+            background: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .deploy-box h4 {
+            color: var(--step6-red);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .deploy-box p {
+            font-size: 0.85rem;
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        .deploy-badge {
+            font-weight: bold;
+            color: var(--step6-red);
+            font-size: 0.85rem;
+            background: #ffebee;
+            padding: 5px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* Goal Banner Section */
+        .goal-banner {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            border-radius: 6px;
+            padding: 15px 20px;
+            font-size: 0.95rem;
+            color: #0d47a1;
+            font-weight: 500;
+        }
+
+        .goal-banner strong {
+            color: #0b5c9e;
+            text-transform: uppercase;
+            margin-right: 5px;
+        }
+
+        @media (max-width: 992px) {
+            .upper-grid { grid-template-columns: repeat(2, 1fr); }
+            .lower-flex { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>EDP AI - System Design & Workflow</h1>
+            <p>Early Defect Prediction Artificial Intelligence</p>
+        </header>
+
+        <h2>1. Architecture Diagram (System Architecture)</h2>
+        <pre>
++-------------+      +-------------+      +-------------+      +-------------+
+|    User     | ---> | Django UI   | ---> | ML Model    | ---> | Prediction  |
+| Input Data  |      | HTML Form   |      | DecisionTree|      | Result      |
++-------------+      +-------------+      +-------------+      +-------------+
+        </pre>
+
+        <hr>
+
+        <h2>2. High Level Design (HLD)</h2>
+        <pre>
++--------------------------------------------------------------+
+|                    EDP AI Application                        |
++--------------------------------------------------------------+
+| Presentation Layer  -> HTML / Bootstrap UI                   |
+| Application Layer   -> Django Views, URLs, Forms             |
+| Business Logic      -> Data Processing + Validation          |
+| ML Layer            -> Trained Model Prediction              |
+| Output Layer        -> Risk Result Display                   |
++--------------------------------------------------------------+
+        </pre>
+
+        <hr>
+
+        <h2>3. Low Level Design (LLD)</h2>
+        <pre>
+Step 1: User enters project metrics
+        ↓
+Step 2: Form POST request submitted
+        ↓
+Step 3: Django receives request
+        ↓
+Step 4: Extract form fields
+        ↓
+Step 5: Convert input into NumPy array
+        ↓
+Step 6: Load trained ML model
+        ↓
+Step 7: classifier.predict()
+        ↓
+Step 8: Display defect prediction result
+        </pre>
+
+        <hr>
+
+        <h2>4. AI/ML Workflow (Pipeline Architecture)</h2>
+        
+        <div class="flow-diagram-container">
+            <div class="flow-title">
+                <h3>EDP AI – Early Defect Prediction using Artificial Intelligence</h3>
+                <p>Flow Diagram</p>
+            </div>
+
+            <div class="upper-grid">
+                <div class="flow-card c1">
+                    <div class="card-header">1. Data Collection</div>
+                    <div class="card-body">
+                        <p>Collect historical software project data (defect metrics, code metrics, process metrics, etc.)</p>
+                    </div>
+                </div>
+
+                <div class="flow-card c2">
+                    <div class="card-header">2. Data Preprocessing</div>
+                    <div class="card-body">
+                        <ul class="flow-list">
+                            <li>Data Cleaning</li>
+                            <li>Handling Missing Values</li>
+                            <li>Outlier Detection</li>
+                            <li>Normalization / Standardization</li>
+                            <li>Feature Selection</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flow-card c3">
+                    <div class="card-header">3. Feature Engineering</div>
+                    <div class="card-body">
+                        <ul class="flow-list">
+                            <li>Derive new features</li>
+                            <li>Transform features</li>
+                            <li>Select important features</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flow-card c4">
+                    <div class="card-header">4. Model Building</div>
+                    <div class="card-body">
+                        <p>Train Machine Learning models</p>
+                        <ul class="flow-list">
+                            <li>Logistic Regression</li>
+                            <li>Random Forest</li>
+                            <li>SVM</li>
+                            <li>XGBoost</li>
+                            <li>etc.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flow-card c5">
+                    <div class="card-header">5. Model Evaluation</div>
+                    <div class="card-body">
+                        <ul class="flow-list">
+                            <li>Accuracy</li>
+                            <li>Precision</li>
+                            <li>Recall</li>
+                            <li>F1-Score</li>
+                            <li>ROC-AUC</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lower-flex">
+                <div class="feedback-box">
+                    <h4>8. Feedback Loop</h4>
+                    <p style="font-size: 0.85rem; color: #444;">Use new data and user feedback to retrain and improve the model continuously.</p>
+                </div>
+
+                <div class="prediction-box">
+                    <h4>7. Prediction Output</h4>
+                    <div class="pred-split">
+                        <div class="pred-side input-side">
+                            <h5>INPUT <span style="font-weight:normal; color:#666;">(Software Project Metrics)</span></h5>
+                            <ul class="flow-list" style="font-size: 0.8rem;">
+                                <li>Size</li>
+                                <li>Complexity</li>
+                                <li>Coupling</li>
+                                <li>Cohesion</li>
+                                <li>Churn</li>
+                                <li>LOC</li>
+                                <li>etc.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="ai-core-hub">AI</div>
+                        
+                        <div class="pred-side output-side">
+                            <h5>OUTPUT <span style="font-weight:normal; color:#666;">(Defect Prediction)</span></h5>
+                            <ul class="flow-list" style="font-size: 0.8rem;">
+                                <li>Defective</li>
+                                <li>Non-Defective</li>
+                                <li>Probability Score</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="deploy-box">
+                    <h4>6. Model Deployment</h4>
+                    <p>Deploy the best model as a web application (Django)</p>
+                    <div class="deploy-badge">Input ➔ Prediction</div>
+                </div>
+            </div>
+
+            <div class="goal-banner">
+                <strong>Goal:</strong> Predict defects early in the SDLC to improve software quality, reduce cost, and enhance delivery.
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

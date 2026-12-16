@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'ckdApp/base.html' %}
+
+{% block body_block %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDP AI Workflow</title>
+</head>
+<body>
+  <div class="jumbotron" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 30px;">
+
+  
+  <img src="{{ url_for('static', filename='bug_detection.png') }}"
+       alt="EDP AI Banner"
+       style="height: 100px; width: auto; object-fit: contain;">
+
+  <div style="text-align: left;">
+      <h1 style="margin: 0; font-size: 2.5rem; color: #0d47a1;">EDP AI</h1>
+      <em style="font-size: 1.2rem; color: #555; display: block; margin-top: 5px;">Early Defect Prediction Artificial Intelligence</em>
+  </div>
+</div>
+
+    <center>
+        <h1>EDP AI - System Design & Workflow</h1>
+        <p>Early Defect Prediction Artificial Intelligence</p>
+    </center>
+
+    <hr>
+    <h2>1. Problem Identification</h2>
+    <pre>
+      A software company is facing strict project timelines due to commitments made during client negotiations. The project management team anticipates risks in timely delivery during the development phase. To address this, the company has provided historical development data including:
+Code metrics
+Developer effort metrics
+QA metrics
+The company’s key concern is: Early detection of potential defects before the QA phase begins.
+  </pre>
+
+    <h2>2. Architecture Diagram (System Architecture)</h2>
+
+    <pre>
++-------------+      +-------------+      +-------------+      +-------------+
+|    User     | ---> | Django UI   | ---> | ML Model    | ---> | Prediction  |
+| Input Data  |      | HTML Form   |      | DecisionTree|      | Result      |
++-------------+      +-------------+      +-------------+      +-------------+
+    </pre>
+
+    <hr>
+
+    <h2>3. High Level Design (HLD)</h2>
+
+    <pre>
++--------------------------------------------------------------+
+|                    EDP AI Application                        |
++--------------------------------------------------------------+
+| Presentation Layer  -> HTML / Bootstrap UI                   |
+| Application Layer   -> Django Views, URLs, Forms             |
+| Business Logic      -> Data Processing + Validation          |
+| ML Layer            -> Trained Model Prediction              |
+| Output Layer        -> Risk Result Display                   |
++--------------------------------------------------------------+
+    </pre>
+
+    <hr>
+
+    <h2>4. Low Level Design (LLD)</h2>
+
+    <pre>
+Step 1: User enters project metrics
+        ↓
+Step 2: Form POST request submitted
+        ↓
+Step 3: Django receives request
+        ↓
+Step 4: Extract form fields
+        ↓
+Step 5: Convert input into NumPy array
+        ↓
+Step 6: Load trained ML model
+        ↓
+Step 7: classifier.predict()
+        ↓
+Step 8: Display defect prediction result
+    </pre>
+
+    <hr>
+
+    <h2>5. AI/ML Workflow</h2>
+
+    
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="{{ url_for('static', filename='flow.png') }}" alt="EDP AI - Early Defect Prediction Flow Diagram" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+    </div>
+
+</body>
+</html>
+{% endblock %}

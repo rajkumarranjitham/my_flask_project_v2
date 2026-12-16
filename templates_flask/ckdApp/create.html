@@ -1,0 +1,51 @@
+{% extends 'ckdApp/base.html' %}
+
+{% block body_block %}
+<div class="jumbotron" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 30px;">
+
+
+<img src="{{ url_for('static', filename='bug_detection.png') }}"
+     alt="EDP AI Banner"
+     style="height: 100px; width: auto; object-fit: contain;">
+
+<div style="text-align: left;">
+    <h1 style="margin: 0; font-size: 2.5rem; color: #0d47a1;">EDP AI</h1>
+    <em style="font-size: 2rem; color: #555; display: block; margin-top: 5px;">Early Defect Prediction Artificial Intelligence</em>
+</div>
+</div><div class="jumbotron">
+  {% if prediction_error %}
+  <div class="alert alert-warning" role="alert">{{ prediction_error }}</div>
+  {% endif %}
+  <head>
+  <h5>  Provide your development team's below metrics to plan low risk project deliveries </h5>
+  </head>
+
+    <form method="post" action="{{ url_for('ckd') }}">
+        <div class="form-group">
+            <label for="lines_of_code">Lines of Code</label>
+            <input class="form-control" type="number" id="lines_of_code" name="lines_of_code" min="0" step="1" value="{{ values.get('lines_of_code', '') if values else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="cyclomatic_complexity">Cyclomatic Complexity</label>
+            <input class="form-control" type="number" id="cyclomatic_complexity" name="cyclomatic_complexity" min="0" step="1" value="{{ values.get('cyclomatic_complexity', '') if values else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="developer_experience_years">Developer Experience (Years)</label>
+            <input class="form-control" type="number" id="developer_experience_years" name="developer_experience_years" min="0" step="any" value="{{ values.get('developer_experience_years', '') if values else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="num_developers">Number of Developers</label>
+            <input class="form-control" type="number" id="num_developers" name="num_developers" min="0" step="1" value="{{ values.get('num_developers', '') if values else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="past_defects">Past Defects</label>
+            <input class="form-control" type="number" id="past_defects" name="past_defects" min="0" step="1" value="{{ values.get('past_defects', '') if values else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="static_analysis_warnings">Static Analysis Warnings</label>
+            <input class="form-control" type="number" id="static_analysis_warnings" name="static_analysis_warnings" min="0" step="1" value="{{ values.get('static_analysis_warnings', '') if values else '' }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Get Prediction</button>
+    </form>
+  </div>
+{% endblock %}

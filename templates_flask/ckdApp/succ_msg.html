@@ -1,0 +1,28 @@
+{% extends 'ckdApp/base.html' %}
+
+{% block body_block %}
+
+<div class="jumbotron">
+    <!--<h1>Early Defect Prediction Aritificial Intelligenece</h1>-->
+    <div class="fieldWrapper">
+
+      <h2>Prediction Results</h2>
+      <br>
+      {% if out == 1 %}
+        <p>Provided project development team<b> will have potential defects</b> in the future development: <b>Positive</b></p>
+      {% else %}
+        <p>Provided project development team <b>will have zero  potential defects</b> in the future development: <b>Negetive</b></p>
+
+      {% endif %}
+      <h3>Metrics you've provided for defect prediction</h3>
+      <p>lines_of_code:{{data_lines_of_code}}</p>
+      <p>cyclomatic_complexity:{{data_cyclomatic_complexity}}</p>
+      <p>developer_experience_years:{{data_developer_experience_years}}</p>
+      <p>num_developers:{{data_num_developers}}</p>
+      <p>past_defects:{{data_past_defects}}</p>
+      <p>static_analysis_warnings:{{data_static_analysis_warnings}}</p>
+
+    <a  href="{{ url_for('ckd') }}">New Prediction</a>
+    <br>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDP AI Workflow</title>
+</head>
+<body>
+
+    <center>
+        <h1>EDP AI - System Design & Workflow</h1>
+        <p>Early Defect Prediction Artificial Intelligence</p>
+    </center>
+
+    <hr>
+
+    <h2>1. Architecture Diagram (System Architecture)</h2>
+
+    <pre>
++-------------+      +-------------+      +-------------+      +-------------+
+|    User     | ---> | Django UI   | ---> | ML Model    | ---> | Prediction  |
+| Input Data  |      | HTML Form   |      | DecisionTree|      | Result      |
++-------------+      +-------------+      +-------------+      +-------------+
+    </pre>
+
+    <hr>
+
+    <h2>2. High Level Design (HLD)</h2>
+
+    <pre>
++--------------------------------------------------------------+
+|                    EDP AI Application                        |
++--------------------------------------------------------------+
+| Presentation Layer  -> HTML / Bootstrap UI                   |
+| Application Layer   -> Django Views, URLs, Forms             |
+| Business Logic      -> Data Processing + Validation          |
+| ML Layer            -> Trained Model Prediction              |
+| Output Layer        -> Risk Result Display                   |
++--------------------------------------------------------------+
+    </pre>
+
+    <hr>
+
+    <h2>3. Low Level Design (LLD)</h2>
+
+    <pre>
+Step 1: User enters project metrics
+        ↓
+Step 2: Form POST request submitted
+        ↓
+Step 3: Django receives request
+        ↓
+Step 4: Extract form fields
+        ↓
+Step 5: Convert input into NumPy array
+        ↓
+Step 6: Load trained ML model
+        ↓
+Step 7: classifier.predict()
+        ↓
+Step 8: Display defect prediction result
+    </pre>
+
+    <hr>
+
+    <h2>AI/ML Workflow</h2>
+
+    <pre>
+Dataset Collection
+      ↓
+Data Cleaning
+      ↓
+Feature Selection
+      ↓
+Train/Test Split
+      ↓
+Model Training
+      ↓
+Accuracy Evaluation
+      ↓
+Deployment in Django
+      ↓
+Live Prediction
+    </pre>
+
+</body>
+</html>

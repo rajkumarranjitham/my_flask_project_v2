@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block body_block %}
+<h1>Accessibility Report</h1>
+
+{% for page in pages %}
+
+<hr>
+
+<h2>Page URL</h2>
+<p>{{ page.page }}</p>
+
+<h2>Accessibility Score : {{ page.score }}/100</h2>
+
+{% if page.annotated_images %}
+
+  {% for image in page.annotated_images %}
+
+  <img
+  src="data:image/png;base64,{{ image }}"
+  style="max-width:100%;
+         border:1px solid #ccc;
+         margin-bottom:20px;">
+
+  {% endfor %}
+
+{% else %}
+
+<p>No screenshots available</p>
+
+{% endif %}
+
+<h2>Accessibility Issues</h2>
+
+<table class="table table-bordered table-striped table-hover">
+
+<tr>
+    <th>Element</th>
+    <th>Severity</th>
+    <th>Issue</th>
+    <th>Current Size</th>
+    <th>Recommended Size</th>
+    <th>Suggestion</th>
+    <th>URL</th>
+</tr>
+
+{% if page.issues %}
+
+    {% for issue in page.issues %}
+    <tr>
+
+        <td>{{ issue.element }}</td>
+        <td>{{ issue.severity }}</td>
+        <td>{{ issue.issue }}</td>
+        <td>{{ issue.current_size }}</td>
+        <td>{{ issue.recommended_size }}</td>
+        <td>{{ issue.suggestion }}</td>
+        <td>{{ issue.url }}</td>
+
+    </tr>
+    {% endfor %}
+
+{% else %}
+
+<tr>
+    <td colspan="7">
+        No accessibility issues detected
+    </td>
+</tr>
+
+{% endif %}
+
+</table>
+
+{% endfor %}
+{% endblock %}

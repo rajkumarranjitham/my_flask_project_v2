@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block body_block %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDP AI Workflow</title>
+</head>
+<body>
+  <div class="jumbotron" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 30px;">
+
+  {% load static %}
+  <img src="{% static 'bug_detection.png' %}"
+       alt="EDP AI Banner"
+       style="height: 100px; width: auto; object-fit: contain;">
+
+  <div style="text-align: left;">
+      <h1 style="margin: 0; font-size: 2.5rem; color: #0d47a1;">EDP AI</h1>
+      <em style="font-size: 1.2rem; color: #555; display: block; margin-top: 5px;">Early Defect Prediction Artificial Intelligence</em>
+  </div>
+  </div>
+<a  href="{% url 'ckdApp:ckd' %}">Home</a>
+    <hr>
+    <h2>1. Problem Identification</h2>
+
+    <div style="font-family: inherit; font-size: 1rem; line-height: 1.6; background-color: #f8fafc; padding: 20px; border-radius: 6px; border: 1px solid #e2e8f0; margin-bottom: 20px;">
+        A software company is facing strict project timelines due to commitments made during client negotiations. The project management team anticipates risks in timely delivery during the development phase. To address this, the company has provided historical development data including:<br>
+        • Code metrics<br>
+        • Developer effort metrics<br>
+        • QA metrics<br><br>
+        <b>The company’s key concern is:</b> Early detection of potential defects before the Development phase begins.
+    </div>
+
+    <h2>2. Architecture Diagram (System Architecture)</h2>
+
+    <pre>
++-------------+      +-------------+      +-------------+      +-------------+
+|    User     | ---> | Django UI   | ---> | ML Model    | ---> | Prediction  |
+| Input Data  |      | HTML Form   |      | DecisionTree|      | Result      |
++-------------+      +-------------+      +-------------+      +-------------+
+    </pre>
+
+    <hr>
+
+    <h2>3. High Level Design (HLD)</h2>
+
+    <pre>
++--------------------------------------------------------------+
+|                    EDP AI Application                        |
++--------------------------------------------------------------+
+| Presentation Layer  -> HTML / Bootstrap UI                   |
+| Application Layer   -> Django Views, URLs, Forms             |
+| Business Logic      -> Data Processing + Validation          |
+| ML Layer            -> Trained Model Prediction              |
+| Output Layer        -> Risk Result Display                   |
++--------------------------------------------------------------+
+    </pre>
+
+    <hr>
+
+    <h2>3. Low Level Design (LLD)</h2>
+
+    <pre>
+Step 1: User enters project metrics
+        ↓
+Step 2: Form POST request submitted
+        ↓
+Step 3: Django receives request
+        ↓
+Step 4: Extract form fields
+        ↓
+Step 5: Convert input into NumPy array
+        ↓
+Step 6: Load trained ML model
+        ↓
+Step 7: classifier.predict()
+        ↓
+Step 8: Display defect prediction result
+    </pre>
+
+    <hr>
+
+    <h2>4. AI/ML Workflow</h2>
+
+    {% load static %}
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="{% static 'flow.png' %}" alt="EDP AI - Early Defect Prediction Flow Diagram" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+    </div>
+    <hr>
+    <div style="text-align: center; margin: 20px 0;">
+    <a href="{% url 'ckdApp:ckd' %}" style="text-decoration: none; color: #0d47a1; font-weight: bold; font-family: sans-serif; font-size: 1.1rem; border: 1px solid #0d47a1; padding: 8px 20px; border-radius: 4px; background-color: #fff; transition: 0.3s;">Home</a>
+</div>
+</body>
+{% endblock %}
+</html>

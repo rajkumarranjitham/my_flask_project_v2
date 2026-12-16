@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block body_block %}
+<html>
+<head>
+    <title>Accessibility Scanner</title>
+</head>
+<body>
+  <div class="jumbotron" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 30px;">
+
+  {% load static %}
+  <img src="{% static 'Accessibility-Testing.png' %}"
+       alt="Accessibility-Testing"
+       style="height: 100px; width: auto; object-fit: contain;">
+  <div style="text-align: left;">
+<h2>AI Accessibility Testing</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Start Scan
+    </button>
+
+</form>
+
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+{% extends 'ckdApp/base.html' %}
+
+{% block body_block %}
+<html>
+<head>
+    <title>Accessibility Scanner</title>
+</head>
+<body>
+  <div class="jumbotron" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 30px;">
+
+  
+  <img src="{{ url_for('static', filename='Accessibility-Testing.png') }}"
+       alt="Accessibility-Testing"
+       style="height: 100px; width: auto; object-fit: contain;">
+  <div style="text-align: left;">
+<h2>AI Accessibility Testing</h2>
+
+{% if accessibility_error %}
+<div class="alert alert-warning" role="alert">{{ accessibility_error }}</div>
+{% endif %}
+
+<form method="POST">
+    <label for="enter_url">Website URL</label>
+    <input type="url" id="enter_url" name="enter_url" value="{{ website_url or '' }}" required>
+
+    <button type="submit">
+        Start Scan
+    </button>
+
+</form>
+
+</body>
+</html>
+{% endblock %}

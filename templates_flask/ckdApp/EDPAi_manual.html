@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'ckdApp/base.html' %}
+
+{% block body_block %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Early Defect Prediction AI Product Manual</title>
+</head>
+<body>
+  <div class="jumbotron" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 30px;">
+
+  
+  <img src="{{ url_for('static', filename='bug_detection.png') }}"
+       alt="EDP AI Banner"
+       style="height: 100px; width: auto; object-fit: contain;">
+
+  <div style="text-align: left;">
+      <h1 style="margin: 0; font-size: 2.5rem; color: #0d47a1;">EDP AI</h1>
+      <em style="font-size: 1.2rem; color: #555; display: block; margin-top: 5px;">Early Defect Prediction Artificial Intelligence</em>
+  </div>
+</div>
+  <a  href="{{ url_for('ckd') }}">Home</a>
+    <header>
+     <!--   <h1>Early Defect Prediction Ai</h1>-->
+        <h1>Product Manual & User Documentation</h1>
+        <hr>
+    </header>
+
+    <section>
+        <h2>1. Product Overview</h2>
+        <p>
+            Early Defect Prediction Ai is a machine learning-based prediction system designed
+            to forecast potential software defects before the Quality Assurance (QA)
+            testing phase begins.
+        </p>
+        <p>
+            The system helps project managers and software teams estimate project risk,
+            optimize team allocation, and reduce software release delays.
+        </p>
+    </section>
+
+    <section>
+        <h2>2. Product Purpose</h2>
+        <p>Main objectives of this system:</p>
+        <ul>
+            <li>Predict software defect probability early</li>
+            <li>Improve resource planning</li>
+            <li>Reduce project risk</li>
+            <li>Support cost optimization</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. Input Parameters</h2>
+        <p>Users provide the following inputs:</p>
+        <ul>
+            <li>Lines of Code</li>
+            <li>Cyclomatic Complexity</li>
+            <li>Number of Developers</li>
+            <li>Developer Experience (Years)</li>
+            <li>Past Defects</li>
+            <li>Static Analysis Warnings</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>4. Prediction Output</h2>
+        <p>The model predicts:</p>
+        <ul>
+            <li><strong>0</strong> → Low defect probability</li>
+            <li><strong>1</strong> → High defect probability</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>5. Machine Learning Model</h2>
+        <p>Final algorithm used:</p>
+        <ul>
+            <li>Random Forest Classifier</li>
+        </ul>
+
+        <p>Supporting improvements:</p>
+        <ul>
+            <li>SMOTE oversampling</li>
+            <li>Class balancing</li>
+            <li>Resampling before train-test split</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>6. Business Applications</h2>
+        <ol>
+            <li>Project Resource Selection</li>
+            <li>Team Allocation Planning</li>
+            <li>Developer Cost Estimation</li>
+            <li>Risk Management</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>7. Benefits</h2>
+        <ul>
+            <li>Early defect detection</li>
+            <li>Better resource allocation</li>
+            <li>Reduced project delays</li>
+            <li>Lower testing effort</li>
+            <li>Improved planning decisions</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>8. Limitations</h2>
+        <ul>
+            <li>Uses synthetic/dummy dataset</li>
+            <li>Limited feature scope</li>
+            <li>Requires real-world validation</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>9. Technical Specifications</h2>
+        <ul>
+            <li>Language: Python</li>
+            <li>Framework: Django</li>
+            <li>Machine Learning: Scikit-learn</li>
+            <li>Frontend: HTML</li>
+            <li>Database: SQLite</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>10. Developer Information</h2>
+        <p><strong>Developer:</strong> Rajkumar Ranjitham</p>
+        <p><strong>Domain:</strong> Machine Learning for Quality Assurance</p>
+        <p><strong>Version:</strong> 1.0</p>
+    </section>
+
+    <footer>
+        <hr>
+        <p>Early Defect Prediction Ai Product Manual - Version 1.0</p>
+    </footer>
+    <div style="text-align: center; margin: 20px 0;">
+    <a href="{{ url_for('ckd') }}" style="text-decoration: none; color: #0d47a1; font-weight: bold; font-family: sans-serif; font-size: 1.1rem; border: 1px solid #0d47a1; padding: 8px 20px; border-radius: 4px; background-color: #fff; transition: 0.3s;">Home</a>
+</div>
+</body>
+{% endblock %}
+</html>
