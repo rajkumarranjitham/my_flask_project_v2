@@ -1,7 +1,7 @@
 import math
 import pickle
 from functools import lru_cache
-from flask import Flask, abort, render_template, request, send_file
+from flask import Flask, abort, redirect, render_template, request, send_file, url_for
 import pandas as pd
 from pathlib import Path
 from services.accessibility_pipeline import (
@@ -32,6 +32,23 @@ app = Flask(
     template_folder=str(BASE_DIR / "templates_flask"),
     static_folder=str(BASE_DIR / "static")
 )
+
+STATIC_IMAGE_ALIASES = {
+    "Accessibility-Testing.png": "ckdApp/Accessibility-Testing.png",
+    "bug_detection.png": "ckdApp/bug_detection.png",
+}
+
+
+@app.before_request
+def redirect_static_image_aliases():
+    if request.endpoint == "static" and request.view_args:
+        filename = request.view_args.get("filename")
+        canonical_filename = STATIC_IMAGE_ALIASES.get(filename)
+        if canonical_filename:
+            return redirect(
+                url_for("static", filename=canonical_filename),
+                code=302,
+            )
 
 
 @app.before_request

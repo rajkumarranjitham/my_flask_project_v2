@@ -16,6 +16,32 @@ class _FakeDriver:
 
 
 class AccessibilityPipelineTests(unittest.TestCase):
+    def test_root_static_image_urls_redirect_to_existing_assets(self):
+        client = app.test_client()
+        aliases = {
+            "/static/Accessibility-Testing.png": (
+                "/static/ckdApp/Accessibility-Testing.png"
+            ),
+            "/static/bug_detection.png": "/static/ckdApp/bug_detection.png",
+        }
+
+        for alias, canonical_url in aliases.items():
+            with self.subTest(alias=alias):
+                response = client.get(alias)
+                try:
+                    self.assertEqual(response.status_code, 302)
+                    self.assertEqual(response.headers["Location"], canonical_url)
+                finally:
+                    response.close()
+
+                image = client.get(alias, follow_redirects=True)
+                try:
+                    self.assertEqual(image.status_code, 200)
+                    self.assertEqual(image.mimetype, "image/png")
+                    self.assertGreater(len(image.data), 0)
+                finally:
+                    image.close()
+
     def test_accessibility_post_returns_generated_report(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             report_path = Path(temp_dir, "report.html")
