@@ -1,9 +1,11 @@
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from app import app
+from services.accessibility_pipeline import AccessibilityScanError
 from services.accessibility_pipeline.scanner import scan_accessibility_website
 
 
@@ -16,6 +18,17 @@ class _FakeDriver:
 
 
 class AccessibilityPipelineTests(unittest.TestCase):
+    def test_missing_dependency_error_identifies_active_interpreter(self):
+        with patch(
+            "services.accessibility_pipeline.scanner._validate_start_url"
+        ):
+            with patch.dict("sys.modules", {"selenium": None}):
+                with self.assertRaises(AccessibilityScanError) as raised:
+                    scan_accessibility_website("https://example.test/", "reports")
+
+        self.assertIn("selenium", str(raised.exception))
+        self.assertIn(sys.executable, str(raised.exception))
+
     def test_root_static_image_urls_redirect_to_existing_assets(self):
         client = app.test_client()
         aliases = {
@@ -120,6 +133,7 @@ class AccessibilityPipelineTests(unittest.TestCase):
             self.assertIn('<nav aria-label="Main menu">', report_html)
             self.assertIn('<a href="/ckd">Home</a>', report_html)
             self.assertIn('<a href="/accessibility">Accessibility</a>', report_html)
+            self.assertIn('<a href="/chat">Chatbot</a>', report_html)
             self.assertIn("Accessibility Score: 90/100", report_html)
             self.assertIn("Missing alt attribute", report_html)
             self.assertIn("Annotated Screenshot", report_html)

@@ -1,0 +1,56 @@
+{% extends 'ckdApp/base.html' %}
+
+{% block body_block %}
+<section class="chatbot">
+  <h1>Chatbot</h1>
+  <p>Ask a question and continue the conversation here.</p>
+
+  {% if chat_error %}
+  <div class="alert alert-warning" role="alert">{{ chat_error }}</div>
+  {% endif %}
+
+  <div class="chat-history" aria-live="polite" aria-label="Conversation">
+    {% for message in conversation %}
+    <article class="chat-message {{ message.role }}">
+      <strong>{{ 'You' if message.role == 'user' else 'Assistant' }}</strong>
+      <p>{{ message.content }}</p>
+    </article>
+    {% else %}
+    <p class="empty-chat">Your conversation will appear here.</p>
+    {% endfor %}
+  </div>
+
+  <form method="post" action="{{ url_for('chat') }}">
+    <input type="hidden" name="history" value="{{ history_json }}">
+    <div class="form-group">
+      <label for="prompt">Your message</label>
+      <textarea class="form-control" id="prompt" name="prompt" rows="3"
+                maxlength="8000" required>{{ prompt }}</textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Send</button>
+  </form>
+</section>
+
+<style>
+  .chatbot { max-width: 860px; margin: 0 auto; }
+  .chat-history {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    background: #fff;
+    border: 1px solid #d5dce2;
+    border-radius: .5rem;
+  }
+  .chat-message {
+    max-width: 85%;
+    padding: .8rem 1rem;
+    margin: 0 0 1rem;
+    border-radius: .5rem;
+  }
+  .chat-message.user { margin-left: auto; background: #e7f2fa; }
+  .chat-message.assistant { margin-right: auto; background: #f1f3f5; }
+  .chat-message p { margin: .35rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .empty-chat { color: #5b6570; }
+</style>
+{% endblock %}

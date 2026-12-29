@@ -17,11 +17,17 @@
       background-repeat: no-repeat;
       background-attachment: fixed;
       background-size: 100% 100%;
-          }
+      padding-top: 56px;
+    }
     .navbar-default {
-    background-color: #6DB7E2;
-    border-color: #0C77B5;
-}
+      background-color: #6DB7E2;
+      border-color: #0C77B5;
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 1030;
+    }
 
     </style>
 
@@ -40,8 +46,10 @@
 
         </li>
         <li class="nav-item">
-
           <a class="nav-link" href="{{ url_for('accessibility') }}">Accessibility</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('chat') }}">Chatbot</a>
         </li>
         <li class="nav-item">
 

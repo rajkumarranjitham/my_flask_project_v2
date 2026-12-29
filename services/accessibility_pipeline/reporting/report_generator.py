@@ -54,6 +54,7 @@ img { max-width: 100%; max-height: 65vh; object-fit: contain; border: 1px solid 
 <a href="/ckd">EDP AI</a>
 <a href="/ckd">Home</a>
 <a href="/accessibility">Accessibility</a>
+<a href="/chat">Chatbot</a>
 <a href="/manual">Manual</a>
 <a href="/design-flow">Design &amp; Flow</a>
 <a href="/about">About Owner</a>

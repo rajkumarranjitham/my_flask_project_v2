@@ -1,6 +1,7 @@
 import hashlib
 import os
 import re
+import sys
 import uuid
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -71,8 +72,8 @@ def scan_accessibility_website(url, output_root):
         from .selenium_runner.capture import capture
     except ModuleNotFoundError as error:
         raise AccessibilityScanError(
-            f"Accessibility scanner dependency is missing: {error.name}. "
-            "Install the project requirements.",
+            f"Accessibility scanner dependency is missing: {error.name} "
+            f"for {sys.executable}. Install requirements in this interpreter.",
             status_code=503,
         ) from error
 

@@ -1,13 +1,23 @@
 import math
+import json
+import logging
 import pickle
+import sys
 from functools import lru_cache
 from flask import Flask, abort, redirect, render_template, request, send_file, url_for
-import pandas as pd
 from pathlib import Path
+from services.chatbot import (
+    ChatbotConfigurationError,
+    ChatbotDependencyError,
+    ChatbotRequestError,
+    get_response,
+)
 from services.accessibility_pipeline import (
     AccessibilityScanError,
     scan_accessibility_website,
 )
+
+logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "models" / "defectForecating.sav"
@@ -110,6 +120,21 @@ def ckd():
                 values=request.form,
             ), 400
 
+        try:
+            import pandas as pd
+        except ModuleNotFoundError as error:
+            if error.name != "pandas":
+                raise
+            return render_template(
+                "ckdApp/create.html",
+                prediction_error=(
+                    "The prediction feature requires pandas, which is missing from "
+                    f"this interpreter: {sys.executable}. Start Flask with the "
+                    "project's .venv interpreter or install requirements there."
+                ),
+                values=request.form,
+            ), 503
+
         prediction = int(
             load_prediction_model().predict(
                 pd.DataFrame([values], columns=MODEL_FEATURES)
@@ -150,6 +175,74 @@ def accessibility():
 
     return render_template("ckdApp/accessibility_create.html")
 
+@app.route("/chat", methods=["GET", "POST"])
+def chat():
+    conversation = []
+    prompt = ""
+    error = None
+    status_code = 200
+
+    if request.method == "POST":
+        prompt = request.form.get("prompt", "").strip()
+        try:
+            conversation = json.loads(request.form.get("history", "[]"))
+        except json.JSONDecodeError:
+            conversation = None
+
+        valid_conversation = (
+            isinstance(conversation, list)
+            and len(conversation) <= 20
+            and all(
+                isinstance(message, dict)
+                and message.get("role") in {"user", "assistant"}
+                and isinstance(message.get("content"), str)
+                and len(message["content"]) <= 8000
+                for message in conversation
+            )
+        )
+        if not valid_conversation:
+            conversation = []
+            error = "Conversation data is invalid. Refresh the page and try again."
+            status_code = 400
+        elif not prompt or len(prompt) > 8000:
+            error = "Enter a prompt of up to 8,000 characters."
+            status_code = 400
+        else:
+            conversation = conversation[-18:]
+            conversation.append({"role": "user", "content": prompt})
+            try:
+                response = get_response(list(conversation))
+            except ChatbotDependencyError:
+                logger.exception("The chatbot dependency is unavailable.")
+                error = (
+                    "The OpenAI SDK is missing from this Python interpreter: "
+                    f"{sys.executable}. Install it with: "
+                    f'"{sys.executable}" -m pip install openai==1.78.1, '
+                    "then restart Flask."
+                )
+                status_code = 503
+            except ChatbotConfigurationError:
+                logger.error("Chatbot is unavailable because its API key is not configured.")
+                error = (
+                    "The chatbot API key is missing. Set OPENAI_API_KEY in your "
+                    "environment or in the project .env file."
+                )
+                status_code = 503
+            except ChatbotRequestError:
+                logger.exception("The chatbot request failed.")
+                error = "The chatbot could not respond right now. Please try again."
+                status_code = 502
+            else:
+                conversation.append({"role": "assistant", "content": response})
+            prompt = ""
+
+    return render_template(
+        "ckdApp/chatbot.html",
+        conversation=conversation,
+        history_json=json.dumps(conversation),
+        prompt=prompt,
+        chat_error=error,
+    ), status_code
 
 @app.route("/manual")
 def manual():
